@@ -97,7 +97,7 @@ export const footer = {
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/rock1global" },
     { label: "Facebook", href: "https://www.facebook.com/share/1D1J87sqNZ/" },
-    // Old site links a single video, not a channel; swap for the channel URL if there is one.
-    { label: "YouTube", href: "https://www.youtube.com/watch?v=PfVaq7U5rBs" },
+    { label: "YouTube", href: "https://www.youtube.com/@InvestMontenegro" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/rock-1-builder/" },
   ],
 };

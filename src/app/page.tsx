@@ -9,6 +9,7 @@ import OurStory from "@/components/OurStory";
 import Projects from "@/components/Projects";
 import Services from "@/components/Services";
 import WhyMontenegro from "@/components/WhyMontenegro";
+import { siteUrl } from "@/content/site";
 import { getHome, getProjectsSection, getSeo, getServicesSection, seoMetadata } from "@/sanity/content";
 import { JsonLd } from "@/lib/schema";
 
@@ -18,6 +19,9 @@ export default async function Home() {
   const [pageSeo, home, projects, services] = await Promise.all([getSeo("/"), getHome(), getProjectsSection(), getServicesSection()]);
   return (
     <>
+      {/* Rendered here rather than via metadata, which always drops the root URL's trailing slash.
+          React hoists it into <head>. */}
+      <link rel="canonical" href={`${siteUrl}/`} />
       <JsonLd
         path="/"
         name={pageSeo.title ?? ""}

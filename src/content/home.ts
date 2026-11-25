@@ -367,8 +367,9 @@ export const services = {
   eyebrow: "Our Services",
   title: "Premium Residences. Expertly Managed.",
   intro:
-    "A new standard of coastal living on the Adriatic, where Mediterranean elegance meets modern design, crafted for comfort and investment confidence.",
+    "A new standard of coastal living on the Adriatic, where Mediterranean elegance meets modern design, crafted for comfort and investment confidence, at Life Bay and Ocean Crest in Dobra Voda, Bar.",
   cta: { label: "Know more", href: "/our-services" },
+  // `points` and `button` show on Our Services only; the Home page keeps the compact card.
   items: [
     {
       title: "Property Development & Investment Management",
@@ -376,16 +377,25 @@ export const services = {
       short: "Development & Investment",
       tag: "Build · Invest · Own",
       description:
-        "We craft new build homes and commercial spaces built for long-term value. Every project is supported by expert investment management that ensures effortless ownership and lasting confidence.",
+        "We craft new build homes and commercial spaces built for long-term value. Every project is supported by investment property management that ensures effortless ownership and lasting confidence.",
+      points: [
+        "New build villas and apartments in Dobra Voda, Bar",
+        "Buying support from reservation to title deed",
+        "Investment property management after handover",
+      ] as string[] | undefined,
+      button: "Ask about investing" as string | undefined,
       tone: "#6b6f4e",
       images: { left: "/images/services/development-left.webp", right: "/images/services/development-right.webp" },
     },
     {
-      title: "Residency Management Services",
-      short: "Residency Management",
+      title: "Residency Assistance Services",
+      short: "Residency Assistance",
       tag: "Residence permit",
       description:
-        "We help clients apply for a Montenegrin residence permit and manage premium resort properties with ease. Each service is designed to deliver seamless processes, dependable management and exceptional lifestyle experiences.",
+        "We help clients apply for a Montenegrin temporary residence permit based on property ownership. Our team guides you through the documents, the application and yearly renewals.",
+      // TODO: client to confirm whether application support is with a partner lawyer.
+      points: ["Document checklist for your residency application", "Application support in Montenegro", "Renewal reminders"],
+      button: "Ask about residency",
       tone: "#9c5b3c",
       images: { left: "/images/services/residency-left.webp", right: "/images/services/residency-right.webp" },
     },
@@ -394,7 +404,9 @@ export const services = {
       short: "Rental Management",
       tag: "Hassle-free income",
       description:
-        "We offer property rental management assistance, handling tenant sourcing, rent collection, maintenance, and legal support, ensuring your property remains occupied, well-maintained, and generates steady, hassle-free rental income.",
+        "We offer rental property management in Montenegro, handling tenant sourcing, rent collection, maintenance, and legal support, ensuring your property remains occupied, well-maintained, and generates steady, hassle-free rental income.",
+      points: undefined,
+      button: "Ask about rental management",
       tone: "#46596a",
       images: { left: "/images/services/rental-left.webp", right: "/images/services/rental-right.webp" },
     },

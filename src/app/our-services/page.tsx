@@ -37,7 +37,7 @@ export default async function ServicesPage() {
         <Services onServicesPage services={services} />
 
         <StatsBand stats={servicesPage.stats} />
-        <ContactCta />
+        <ContactCta intro={servicesPage.contactIntro} />
       </main>
       <Footer />
     </>

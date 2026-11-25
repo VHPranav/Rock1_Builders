@@ -25,10 +25,7 @@ export default async function LegalPage() {
             className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4"
           />
           <div data-reveal className="mt-16 flex flex-col gap-6 border-t border-ink/15 pt-10 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-xl text-base leading-relaxed text-ink/65">
-              Certified copies are shared with prospective and existing buyers on request. Our team will send the
-              documents and answer any questions before you proceed.
-            </p>
+            <p className="max-w-xl text-base leading-relaxed text-ink/65">{legalPage.cta}</p>
             <Button href={`mailto:${footer.email}?subject=${encodeURIComponent("Document request")}`} variant="ghost">
               Request certified copies
             </Button>

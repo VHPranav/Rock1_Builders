@@ -3,8 +3,7 @@
 //
 // Needs client/legal review before launch (kept as the old site states it):
 // - "guaranteed" yields and 8–12% / 8–10% return figures,
-// - "immediate eligibility" for residency, while the Newsroom notice says the qualifying amount was revised,
-// - Our Services says 16+ completed projects while About / Home say 50+ landmark projects.
+// - "immediate eligibility" for residency, while the Newsroom notice says the qualifying amount was revised.
 
 import type { GalleryImage } from "@/components/GalleryGrid";
 import clientGallery from "@/content/gallery.json";
@@ -156,21 +155,25 @@ export const europeanAdvantage = {
 
 export const servicesPage = {
   eyebrow: "Our Services",
-  title: "Building trust through quality and value.",
+  // The page's H1 (Nov 2026 brief).
+  title: "Montenegro Property Services: Building trust through quality and value",
   intro:
     "Our difference is a proven ability to create assets that enhance lifestyles and secure our clients' financial future.",
   image: "/images/services/residency-left.webp",
   video: { src: "/videos/our-services.mp4", poster: "/images/pages/our-services-film-poster.webp" } as { src: string; poster: string } | undefined,
   body: [
-    "In addition to our 25-year legacy of award-winning projects across India, our expertise extends to cultivating high-yield European investments, providing comprehensive property management, and ensuring a seamless process for European residency.",
-    "Whether you are looking for an asset that provides passive income or a long-term base in Europe, what excites us is creating spaces that deliver both financial return and peace of mind. As professional developers and asset managers, we build trust one landmark at a time.",
+    "In addition to our award-winning projects across India since 1996, our expertise extends to Montenegro property: European investments, rental property management and support with your Montenegrin residence permit.",
+    "Whether you are looking for an asset that provides passive income or a long-term base in Europe, what excites us is creating spaces that deliver both financial return and peace of mind.",
+    "Planning a move to Europe from Dubai? Montenegro uses the euro, sits on the Adriatic coast and offers a residence permit route for property owners. Our Dubai office can guide you from the first call.",
+    "As professional developers and asset managers, we build trust one landmark at a time.",
   ],
   stats: [
     { value: "1996", suffix: "", label: "Since" },
-    { value: "16", suffix: "+", label: "Completed projects" },
+    { value: "50", suffix: "+", label: "Completed projects" },
     { value: "3", suffix: "", label: "Countries" },
-    { value: "8–10", suffix: "%", label: "Projected returns" },
+    { value: "7–9", suffix: "%", label: "Projected returns" },
   ],
+  contactIntro: "Reach out to us, we're here to craft the perfect solution for your Montenegro property.",
 };
 
 export const montenegroPage = {
@@ -327,8 +330,8 @@ export type NewsPost = {
   image?: { src: string; alt?: string };
   // Line on the dark panel when the post has no image or video.
   panelText?: string;
-  // uploadDate is the YouTube publish date, for the video's structured data.
-  video?: { id: string; title: string; duration: string; uploadDate: string };
+  // uploadDate is the YouTube publish date, for the video's structured data (left out of it when unknown).
+  video?: { id: string; title: string; duration?: string; uploadDate?: string };
   source?: { label: string; href: string };
 };
 
@@ -413,22 +416,48 @@ export const contactPage = {
 
 export const legalPage = {
   eyebrow: "Legal",
-  title: "Legal documents.",
+  title: "Our Legal Documents",
   intro:
-    "Should you choose to proceed, these are the legal terms we will be bound by when we enter into an agreement. Kindly review them thoroughly before you proceed.",
+    "Our legal documents show that Rock1 Builders is a registered company in Montenegro and owns the land it builds on in Dobra Voda, Bar.",
   // Scans from the old Legal page. The company registration copy has a private individual's ID number,
   // home address and personal email blacked out (original in design/originals/old-site/legal/).
   documents: [
-    { src: "/images/legal/title-deed-1.webp", caption: "Title deed extract (List nepokretnosti 2580), Dobra Voda, page 1", ratio: "document" },
-    { src: "/images/legal/title-deed-2.webp", caption: "Title deed extract (List nepokretnosti 2580), Dobra Voda, page 2", ratio: "document" },
-    { src: "/images/legal/company-registration.webp", caption: "Company registration, Rock1 Builders D.O.O., Central Register of Business Entities", ratio: "document" },
-    { src: "/images/legal/tax-registration.webp", caption: "Tax registration (PIB), Revenue and Customs Administration, Budva", ratio: "document" },
+    {
+      src: "/images/legal/title-deed-1.webp",
+      caption: "Title deed extract (List nepokretnosti 2580), Dobra Voda, page 1",
+      description: "Official land registry record from Montenegro's Real Estate Cadastre for the plot in Dobra Voda, Bar.",
+      ratio: "document",
+    },
+    {
+      src: "/images/legal/title-deed-2.webp",
+      caption: "Title deed extract (List nepokretnosti 2580), Dobra Voda, page 2",
+      description: "Page 2 of the same title deed extract.",
+      ratio: "document",
+    },
+    {
+      src: "/images/legal/company-registration.webp",
+      caption: "Company registration, Rock1 Builders D.O.O., Central Register of Business Entities",
+      description: "Confirms Rock1 Builders D.O.O. is a registered company in Montenegro.",
+      ratio: "document",
+    },
+    {
+      src: "/images/legal/tax-registration.webp",
+      caption: "Tax registration (PIB), Revenue and Customs Administration, Budva",
+      description: "Rock1 Builders' tax identification number (PIB) in Montenegro.",
+      ratio: "document",
+    },
     {
       src: "/images/legal/certificate-of-incorporation-1996.webp",
       caption: "Certificate of Incorporation – Vintage Properties Pvt. Ltd. (1996)",
-      description: "Original Certificate of Incorporation issued on 28 February 1996, evidencing the incorporation of Vintage Properties Pvt. Ltd., Kerala.",
+      description: "Issued in Kerala, India, on 28 February 1996.",
       ratio: "document",
     },
-    { src: "/images/legal/misty-blue-trade-mark.webp", caption: "Misty Blue trade mark certificate, Government of India", ratio: "document" },
+    {
+      src: "/images/legal/misty-blue-trade-mark.webp",
+      caption: "Misty Blue trade mark certificate, Government of India",
+      description: "Registered trade mark for Misty Blue, Rock1's resort project in Munnar, Kerala.",
+      ratio: "document",
+    },
   ] as GalleryImage[],
+  cta: "Certified copies of our legal documents are shared with prospective and existing buyers on request. Our team will send the documents and answer any questions before you proceed.",
 };

@@ -167,6 +167,7 @@ export const servicesPage = defineType({
         }),
       ],
     }),
+    { ...text("contactIntro", "Contact block intro", 2), group: "page" },
     defineField({
       name: "section",
       title: "Services section",
@@ -189,6 +190,14 @@ export const servicesPage = defineType({
                 str("short", "Short title", "Shown on the centre card."),
                 str("tag", "Tag line"),
                 text("description", "Description", 4),
+                defineField({
+                  name: "points",
+                  title: "Bullet points",
+                  description: "Shown on Our Services only.",
+                  type: "array",
+                  of: [defineArrayMember({ type: "string" })],
+                }),
+                str("button", "Button label", "Shown on Our Services only, e.g. Ask about investing."),
                 str("tone", "Placeholder colour", "e.g. #6b6f4e"),
                 defineField({ name: "images", type: "object", fields: [img("left", "Left image"), img("right", "Right image")] }),
               ],

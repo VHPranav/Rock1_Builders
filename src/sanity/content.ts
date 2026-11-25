@@ -22,7 +22,7 @@ import {
 } from "@/content/pages";
 import type { ProjectDetail } from "@/content/projectDetails";
 import { seo as sheetSeo } from "@/content/seo";
-import { footer } from "@/content/site";
+import { defaultOgImage, footer } from "@/content/site";
 import { dataset, projectId } from "./env";
 import { sanityFetch } from "./live";
 
@@ -253,10 +253,19 @@ export async function seoMetadata(path: string): Promise<Metadata> {
     ...(page.title ? { title: page.title } : {}),
     ...(page.description ? { description: page.description } : {}),
     ...(page.focusKeyword ? { keywords: [page.focusKeyword] } : {}),
+    // The page's real path, not "./": Next resolves "./" on the home page to "/index".
+    // The home page renders its own canonical tag (see app/page.tsx), since Next drops the trailing slash.
+    alternates: { canonical: path === "/" ? null : path },
     // A page's openGraph replaces the layout's, so repeat its other fields.
-    ...(page.ogImage
-      ? { openGraph: { url: "./", type: "website", siteName: "Rock1 Builders", locale: "en_GB", images: [{ url: page.ogImage }] } }
-      : {}),
+    openGraph: {
+      url: path,
+      type: "website",
+      siteName: "Rock1 Builders",
+      locale: "en_GB",
+      images: page.ogImage
+        ? [{ url: page.ogImage }]
+        : [{ url: defaultOgImage, width: 1200, height: 630, alt: "Life Bay Montenegro by Rock1 Builders" }],
+    },
   };
 }
 

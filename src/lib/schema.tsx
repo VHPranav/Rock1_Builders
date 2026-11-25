@@ -20,7 +20,7 @@ const organizationNode = (footer: SiteSettings): Node => ({
   email: footer.email,
   address: { "@type": "PostalAddress", streetAddress: "Mainski Put BB", addressLocality: "Budva", addressCountry: "ME" },
   contactPoint: footer.phones.map((phone) => ({ "@type": "ContactPoint", telephone: phone.tel, contactType: "sales", areaServed: phone.region })),
-  sameAs: footer.socials.filter((social) => social.label !== "YouTube").map((social) => social.href),
+  sameAs: footer.socials.map((social) => social.href),
 });
 
 const website: Node = {

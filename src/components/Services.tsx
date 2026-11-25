@@ -25,6 +25,21 @@ function Panel({ src, tone, label }: { src: string | null; tone: string; label: 
   );
 }
 
+// Project names in the section intro become links to their pages.
+const projectLinks: Record<string, string> = { "Life Bay": "/projects/life-bay", "Ocean Crest": "/projects/ocean-crest" };
+
+function LinkProjects({ text }: { text: string }) {
+  return text.split(new RegExp(`(${Object.keys(projectLinks).join("|")})`)).map((part, i) =>
+    projectLinks[part] ? (
+      <Link key={i} href={projectLinks[part]} className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+        {part}
+      </Link>
+    ) : (
+      part
+    ),
+  );
+}
+
 // `onServicesPage`: rendered on /our-services itself, where links back to that page would go nowhere,
 // so the "Know more" button is dropped and the service bars lead to the contact page instead.
 export default function Services({ onServicesPage = false, services }: { onServicesPage?: boolean; services: ServicesSection }) {
@@ -80,7 +95,9 @@ export default function Services({ onServicesPage = false, services }: { onServi
         <h2 data-reveal="words" className="mt-8 text-balance text-3xl leading-[1.12] tracking-[-0.02em] sm:mt-10 sm:text-5xl lg:text-[4rem]">
           <RevealWords text={services.title} />
         </h2>
-        <p data-reveal className="mt-6 max-w-xl text-balance text-base leading-relaxed text-ink/70 sm:text-lg">{services.intro}</p>
+        <p data-reveal className="mt-6 max-w-xl text-balance text-base leading-relaxed text-ink/70 sm:text-lg">
+          <LinkProjects text={services.intro} />
+        </p>
         {/* On /our-services itself the button is dropped; the service cards lead to the contact page */}
         {!onServicesPage && (
           <div data-reveal className="mt-10">
@@ -130,7 +147,7 @@ export default function Services({ onServicesPage = false, services }: { onServi
                   <Link
                     href={target}
                     aria-label={`${item.title} — ${onServicesPage ? "enquire" : "find out more"}`}
-                    className="group flex flex-col justify-between gap-5 p-[clamp(1.2rem,2vw,2rem)] text-white"
+                    className="group flex h-full flex-col justify-between gap-5 p-[clamp(1.2rem,2vw,2rem)] text-white"
                     style={{ backgroundColor: item.tone }}
                   >
                     <div className="flex items-start justify-between gap-4">
@@ -155,9 +172,25 @@ export default function Services({ onServicesPage = false, services }: { onServi
                       {item.description}
                     </p>
 
+                    {onServicesPage && item.points?.length ? (
+                      <ul className="-mt-1 space-y-1.5 text-[clamp(0.75rem,0.95vw,0.95rem)] leading-snug text-white/90">
+                        {item.points.map((point) => (
+                          <li key={point} className="flex gap-2.5">
+                            <span aria-hidden="true" className="mt-[0.45em] size-1 shrink-0 rotate-45 bg-current" />
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+
                     <div className="flex items-end justify-between gap-4 font-mono text-[clamp(0.6rem,0.75vw,0.8rem)] uppercase tracking-[0.14em] text-white/60">
-                      <p>Montenegro</p>
-                      <p className="text-right">{item.tag}</p>
+                      <p>Montenegro · {item.tag}</p>
+                      {onServicesPage && item.button && (
+                        // Looks like a button; the whole card is the link.
+                        <span className="shrink-0 border border-white/50 px-3 py-2 text-white transition-colors duration-300 group-hover:bg-white group-hover:text-ink">
+                          {item.button}
+                        </span>
+                      )}
                     </div>
                   </Link>
                 </div>

@@ -25,7 +25,11 @@ const gutter = "px-[clamp(1.25rem,6vw,6rem)]";
 const postNodes = (posts: NewsPost[]) =>
   posts.flatMap((post) => {
   const url = absolute(`/newsroom#${post.slug}`);
-  const video = post.video && videoNode({ name: post.video.title, description: post.summary, uploadDate: post.video.uploadDate, duration: post.video.duration, youtubeId: post.video.id }, "/newsroom");
+  // Google needs the upload date and length for a VideoObject; skip it until both are filled in.
+  const video =
+    post.video?.uploadDate &&
+    post.video.duration &&
+    videoNode({ name: post.video.title, description: post.summary, uploadDate: post.video.uploadDate, duration: post.video.duration, youtubeId: post.video.id }, "/newsroom");
   const posting = {
     "@type": "BlogPosting",
     "@id": `${url}-post`,
@@ -68,7 +72,7 @@ function PostMedia({ post }: { post: NewsPost }) {
     return (
       <div className="flex items-center bg-ink-deep">
         <div className="w-full">
-          <YouTubeEmbed id={post.video.id} title={post.video.title} label={`Watch · ${post.video.duration}`} />
+          <YouTubeEmbed id={post.video.id} title={post.video.title} label={post.video.duration ? `Watch · ${post.video.duration}` : "Watch the video"} />
         </div>
       </div>
     );
