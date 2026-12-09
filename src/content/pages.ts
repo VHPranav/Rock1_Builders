@@ -111,7 +111,7 @@ export const about = {
       {
         question: "What Montenegro property for sale does Rock1 Builders offer?",
         answer:
-          "Sea-view Montenegro apartments at Life Bay (17 apartments) and Montenegro villas for sale at Ocean Crest (23 villas and townhouses), both in Dobra Voda, near Bar.",
+          "Sea-view Montenegro apartments at Life Bay (17 apartments) and Montenegro villas for sale at Ocean Crest (22 villas and townhouses), both in Dobra Voda, near Bar.",
       },
       {
         question: "Can foreigners buy a house in Montenegro?",

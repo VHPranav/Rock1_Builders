@@ -215,8 +215,8 @@ export const projects: {
       // Grouping from the old site's Project menu (Ongoing / Completed / Newly Launched).
       status: "Newly Launched" as ProjectStatus,
       category: "Villas & Townhouses",
-      // Nov 2026 brief says 23 units; the blog post says 20 villas. Confirm with the client.
-      stat: { value: "23", label: "Units" },
+      // Client confirmed 22 units (Dec 2026).
+      stat: { value: "22", label: "Units" },
       summary: "Luxury villas in Montenegro with private sea-view infinity pools. Standalone villas are built on demand.",
       cardSummary:
         "Luxury villas in Montenegro with private sea-view infinity pools, in Dobra Voda on the Bar Riviera. Standalone villas built on demand.",
