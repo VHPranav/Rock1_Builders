@@ -421,41 +421,32 @@ export const legalPage = {
     "Our legal documents show that Rock1 Builders is a registered company in Montenegro and owns the land it builds on in Dobra Voda, Bar.",
   // Scans from the old Legal page. The company registration copy has a private individual's ID number,
   // home address and personal email blacked out (original in design/originals/old-site/legal/).
+  // Dec 2026 brief: each card's title is replaced by the updated title (no separate description line).
   documents: [
     {
       src: "/images/legal/title-deed-1.webp",
-      caption: "Title deed extract (List nepokretnosti 2580), Dobra Voda, page 1",
-      description: "Official land registry record from Montenegro's Real Estate Cadastre for the plot in Dobra Voda, Bar.",
+      caption: "Official land registry record from Montenegro's Real Estate Cadastre for the plot in Dobra Voda, Bar.",
       ratio: "document",
     },
-    {
-      src: "/images/legal/title-deed-2.webp",
-      caption: "Title deed extract (List nepokretnosti 2580), Dobra Voda, page 2",
-      description: "Page 2 of the same title deed extract.",
-      ratio: "document",
-    },
+    { src: "/images/legal/title-deed-2.webp", caption: "Page 2 of the same title deed extract.", ratio: "document" },
     {
       src: "/images/legal/company-registration.webp",
-      caption: "Company registration, Rock1 Builders D.O.O., Central Register of Business Entities",
-      description: "Confirms Rock1 Builders D.O.O. is a registered company in Montenegro.",
+      caption: "Rock1 Builders D.O.O. is a registered company in Montenegro, Central Register of Business Entities",
       ratio: "document",
     },
     {
       src: "/images/legal/tax-registration.webp",
-      caption: "Tax registration (PIB), Revenue and Customs Administration, Budva",
-      description: "Rock1 Builders' tax identification number (PIB) in Montenegro.",
+      caption: "Rock1 Builders' tax identification number (PIB) in Montenegro.",
       ratio: "document",
     },
     {
       src: "/images/legal/certificate-of-incorporation-1996.webp",
-      caption: "Certificate of Incorporation – Vintage Properties Pvt. Ltd. (1996)",
-      description: "Issued in Kerala, India, on 28 February 1996.",
+      caption: "Certificate of Incorporation – Vintage Properties Pvt. Ltd. Issued in Kerala, India, on 28 February 1996.",
       ratio: "document",
     },
     {
       src: "/images/legal/misty-blue-trade-mark.webp",
-      caption: "Misty Blue trade mark certificate, Government of India",
-      description: "Registered trade mark for Misty Blue, Rock1's resort project in Munnar, Kerala.",
+      caption: "Registered trade mark for Misty Blue, Rock1's resort project in Munnar, Kerala.",
       ratio: "document",
     },
   ] as GalleryImage[],
