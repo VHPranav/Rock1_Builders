@@ -31,6 +31,8 @@ export type ProjectDetail = {
   // Further photographs, in a grid that opens full-screen (The Grand Manor).
   photos?: GalleryImage[];
   brochure?: Photo[];
+  // Architect's elevation renders of the building, shown above the site plan.
+  elevation?: Photo[];
   sitePlan?: { src: string; full: string; caption: string };
   downloads?: { label: string; href: string }[];
   // Architect's floor plan PDF, shown page by page with its download button.
@@ -99,21 +101,24 @@ export const projectDetails: Record<string, ProjectDetail> = {
       { src: "/images/projects/ocean-crest/bedroom.webp", caption: "Bedroom with sea view" },
       { src: "/images/projects/ocean-crest/render-single-storey.webp", caption: "Single-storey villa with private pool", wide: true },
     ],
+    // Dec 2026: Phase II elevation, site plan and floor plans from the client's PDFs (Drive, "Ocean Crest").
+    elevation: [
+      { src: "/images/projects/ocean-crest/elevation-1.webp", caption: "Phase II apartment building, sea-side view with pool" },
+      { src: "/images/projects/ocean-crest/elevation-2.webp", caption: "Phase II apartment building, entrance and parking" },
+    ],
     sitePlan: {
       src: "/images/projects/ocean-crest/site-plan.webp",
       full: "/images/projects/ocean-crest/site-plan-full.webp",
-      caption: "Ocean Crest Adriatic Phase II site plan: Blocks A and B with pools, beside the Phase I apartment block and 3-bedroom villa.",
+      caption: "Ocean Crest Adriatic site plan: the Phase II apartment building with its pool and parking, beside the Phase I apartment block and 3-bedroom villa.",
     },
     downloads: [{ label: "Download the villa brochure (PDF)", href: "/documents/ocean-crest-adriatic-villa-brochure.pdf" }],
     floorPlans: {
       title: "Phase II floor plans",
       pdf: { label: "Download Phase II floor plans (PDF)", href: "/documents/ocean-crest-adriatic-phase-ii-floor-plans.pdf" },
       pages: [
-        { src: "/images/projects/ocean-crest/floor-plans/01.webp", caption: "Block A, ground floor" },
-        { src: "/images/projects/ocean-crest/floor-plans/02.webp", caption: "Block A, first floor" },
-        { src: "/images/projects/ocean-crest/floor-plans/03.webp", caption: "Block A, second floor" },
-        { src: "/images/projects/ocean-crest/floor-plans/04.webp", caption: "Block B, ground floor" },
-        { src: "/images/projects/ocean-crest/floor-plans/05.webp", caption: "Block B, first floor" },
+        { src: "/images/projects/ocean-crest/floor-plans/01.webp", caption: "Ground floor" },
+        { src: "/images/projects/ocean-crest/floor-plans/02.webp", caption: "First floor" },
+        { src: "/images/projects/ocean-crest/floor-plans/03.webp", caption: "Second floor" },
       ],
     },
     overview: [

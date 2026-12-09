@@ -360,13 +360,27 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </section>
         )}
 
+        {/* Elevation renders (Ocean Crest), opening full-screen */}
+        {detail.elevation?.length ? (
+          <section className="pb-24 sm:pb-32">
+            <div className="px-[clamp(1.25rem,6vw,6rem)]">
+              <Eyebrow>Elevation</Eyebrow>
+            </div>
+            <GalleryGrid
+              images={detail.elevation}
+              captions="below"
+              className="mt-12 grid gap-x-2 gap-y-6 px-[clamp(1.25rem,6vw,6rem)] sm:grid-cols-2"
+            />
+          </section>
+        ) : null}
+
         {/* Site plan (Ocean Crest) */}
         {detail.sitePlan && (
           <section className="px-[clamp(1.25rem,6vw,6rem)] pb-24 sm:pb-32">
             <Eyebrow>Site plan</Eyebrow>
-            {/* Near-square drawing: plan on the left, caption and link beside it on wide screens */}
+            {/* Landscape drawing: plan on the left, caption and link beside it on wide screens */}
             <figure className="mt-12 grid gap-8 md:grid-cols-12 md:items-end md:gap-6">
-              <a href={detail.sitePlan.full} target="_blank" rel="noopener" data-reveal="image" className="group relative block aspect-[2400/2114] overflow-hidden bg-white md:col-span-8">
+              <a href={detail.sitePlan.full} target="_blank" rel="noopener" data-reveal="image" className="group relative block aspect-[2400/1836] overflow-hidden bg-white md:col-span-8">
                 <Image
                   src={detail.sitePlan.src}
                   alt={detail.sitePlan.caption}
@@ -410,9 +424,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 caption: `${page.caption} · ${i + 1}/${detail.floorPlans!.pages.length}`,
               }))}
               captions="below"
-              className={`mt-12 grid gap-x-2 gap-y-6 px-[clamp(1.25rem,6vw,6rem)] sm:grid-cols-2 ${
-                slug === "ocean-crest" ? "lg:grid-cols-5" : "lg:grid-cols-3"
-              }`}
+              className="mt-12 grid gap-x-2 gap-y-6 px-[clamp(1.25rem,6vw,6rem)] sm:grid-cols-2 lg:grid-cols-3"
             />
           </section>
         )}

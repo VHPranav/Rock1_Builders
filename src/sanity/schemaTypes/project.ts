@@ -126,6 +126,13 @@ export const project = defineType({
         defineField({ name: "pages", type: "array", of: [defineArrayMember({ type: "photo" })] }),
       ],
     }),
+    defineField({
+      name: "elevation",
+      description: "Elevation renders of the building, shown above the site plan.",
+      type: "array",
+      group: "page",
+      of: [defineArrayMember({ type: "photo" })],
+    }),
     defineField({ name: "sitePlan", type: "photo", group: "page" }),
 
     // Media

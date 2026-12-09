@@ -115,6 +115,7 @@ export async function getProjectDetail(slug: string): Promise<ProjectDetail | un
       "stills": stills[]${photo},
       "photos": photos[]${photo},
       "brochure": brochure[]${photo},
+      "elevation": elevation[]${photo},
       sitePlan{"src": asset->url + "?w=1600", "full": asset->url, caption},
       "downloads": downloads[]${download},
       floorPlans{title, "pdf": pdf${download}, "pages": pages[]{"src": asset->url, caption}}
