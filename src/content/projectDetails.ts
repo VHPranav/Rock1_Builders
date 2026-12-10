@@ -82,8 +82,8 @@ export const projectDetails: Record<string, ProjectDetail> = {
   "ocean-crest": {
     tagline: "The Crown of Luxury Living",
     logo: { src: "/images/logos/ocean-crest-adriatic.webp", alt: "Ocean Crest Adriatic", width: 359, height: 198 },
-    // 11 s of the exterior renders (32-43 s of the client's 3D film), muted, for the hero background.
-    heroVideo: { src: "/videos/ocean-crest-hero.mp4", poster: "/images/projects/ocean-crest/hero-poster.webp" },
+    // Dec 2026: client asked for the elevation render in place of the hero film.
+    heroImage: "/images/projects/ocean-crest/elevation-1.webp",
     film: {
       title: "Ocean Crest Adriatic in 3D",
       src: "/videos/ocean-crest-3d.mp4",
@@ -103,7 +103,6 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
     // Dec 2026: Phase II elevation, site plan and floor plans from the client's PDFs (Drive, "Ocean Crest").
     elevation: [
-      { src: "/images/projects/ocean-crest/elevation-1.webp", caption: "Phase II apartment building, sea-side view with pool" },
       { src: "/images/projects/ocean-crest/elevation-2.webp", caption: "Phase II apartment building, entrance and parking" },
     ],
     sitePlan: {

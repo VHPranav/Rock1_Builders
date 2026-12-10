@@ -97,7 +97,7 @@ export const footer = {
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/rock1global" },
     { label: "Facebook", href: "https://www.facebook.com/share/1D1J87sqNZ/" },
-    { label: "YouTube", href: "https://www.youtube.com/@InvestMontenegro" },
+    { label: "YouTube", href: "https://www.youtube.com/@Rock1Builder" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/rock-1-builder/" },
   ],
 };
