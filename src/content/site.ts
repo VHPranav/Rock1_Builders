@@ -60,7 +60,7 @@ export const nav: NavItem[] = [
   { label: "Gallery", href: "/gallery" },
   { label: "Newsroom", href: "/newsroom" },
   { label: "Insights", href: "/blog" },
-  { label: "Contact Us", href: "/contact-us" },
+  { label: "Request Private Consultation", href: "/contact-us" },
 ];
 
 // Full-screen menu below lg (SiteMenu): it lists the `nav` items above, plus this call to action.
