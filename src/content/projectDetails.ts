@@ -92,15 +92,8 @@ export const projectDetails: Record<string, ProjectDetail> = {
       uploadDate: "2026-10-04T12:00:00+02:00",
       duration: "1:28",
     },
-    // Stills taken from the client's 3D film (real project renders).
-    stills: [
-      { src: "/images/projects/ocean-crest/render-two-storey.webp", caption: "Two-storey villa with private pool", wide: true },
-      { src: "/images/projects/ocean-crest/exterior.webp", caption: "Villa building exterior" },
-      { src: "/images/projects/ocean-crest/entrance.webp", caption: "Ground-floor entrance" },
-      { src: "/images/projects/ocean-crest/living.webp", caption: "Living and kitchen" },
-      { src: "/images/projects/ocean-crest/bedroom.webp", caption: "Bedroom with sea view" },
-      { src: "/images/projects/ocean-crest/render-single-storey.webp", caption: "Single-storey villa with private pool", wide: true },
-    ],
+    // Dec 2026: client asked to remove the film stills; empty list = no image band either.
+    stills: [],
     // Dec 2026: Phase II elevation, site plan and floor plans from the client's PDFs (Drive, "Ocean Crest").
     elevation: [
       { src: "/images/projects/ocean-crest/elevation-2.webp", caption: "Phase II apartment building, entrance and parking" },
@@ -176,68 +169,6 @@ export const projectDetails: Record<string, ProjectDetail> = {
           "Airport transfer arrangements",
           "Tourist information and activity booking",
           "Car rental and local transportation assistance",
-        ],
-      },
-    ],
-    villas: [
-      {
-        name: "Villa Type A",
-        size: "170.7 m² (1,837 sq. ft.)",
-        specs: [
-          { label: "Land", value: "350 m² (3,767 sq. ft.)" },
-          { label: "Bedrooms", value: "4" },
-          { label: "Parking", value: "2-car garage" },
-          { label: "Pool", value: "Sea-view infinity pool" },
-          { label: "Interiors", value: "Fully furnished, customisable on demand" },
-          { label: "Optional", value: "Home theatre or health club" },
-        ],
-        plans: [
-          { src: "/images/projects/ocean-crest/plan-a-ground.webp", caption: "Ground floor", width: 547, height: 725 },
-          { src: "/images/projects/ocean-crest/plan-a-first.webp", caption: "First floor", width: 547, height: 750 },
-        ],
-      },
-      {
-        name: "Villa Type B",
-        size: "120 m² (1,290 sq. ft.)",
-        specs: [
-          { label: "Land", value: "300 m² (3,229 sq. ft.)" },
-          { label: "Bedrooms", value: "3" },
-          { label: "Parking", value: "1-car garage" },
-          { label: "Pool", value: "Sea-view infinity pool" },
-          { label: "Interiors", value: "Semi-furnished" },
-        ],
-        plans: [
-          { src: "/images/projects/ocean-crest/plan-b-ground.webp", caption: "Ground floor", width: 1294, height: 1486 },
-        ],
-      },
-      {
-        name: "Villa Type C",
-        size: "71 m² (764 sq. ft.)",
-        specs: [
-          { label: "Building", value: "71 m² (764 sq. ft.)" },
-          { label: "Ground floor", value: "Living, dining, kitchen and parking (32 m²)" },
-          { label: "First floor", value: "2 bedrooms, 2 bathrooms and balcony (39 m²)" },
-          { label: "Parking", value: "Yes" },
-          { label: "Sea view", value: "Optional" },
-          { label: "Land", value: "Private garden" },
-        ],
-        plans: [
-          { src: "/images/projects/ocean-crest/plan-c-ground.webp", caption: "Ground floor", width: 754, height: 1318 },
-          { src: "/images/projects/ocean-crest/plan-c-first.webp", caption: "First floor", width: 686, height: 1290 },
-        ],
-      },
-      {
-        name: "Villa Type D",
-        size: "32 m² (345 sq. ft.)",
-        specs: [
-          { label: "Land", value: "60 m² (undivided share)" },
-          { label: "Layout", value: "Balcony, living, dining and kitchenette" },
-          { label: "Units", value: "One on the ground floor, one on the first floor, outside staircase" },
-          { label: "Parking", value: "Yes" },
-        ],
-        plans: [
-          { src: "/images/projects/ocean-crest/plan-d-ground.webp", caption: "Ground floor", width: 796, height: 1466 },
-          { src: "/images/projects/ocean-crest/plan-d-first.webp", caption: "First floor", width: 800, height: 1508 },
         ],
       },
     ],

@@ -201,8 +201,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </div>
         </section>
 
-        {/* Project photography and renders, otherwise one wide image band */}
-        {detail.stills ? (
+        {/* Project photography and renders, otherwise one wide image band (an empty stills list hides both) */}
+        {detail.stills?.length ? (
           <section className="px-[clamp(1.25rem,6vw,6rem)]">
             <ul className="grid gap-2 sm:grid-cols-2">
               {detail.stills.map((still) => (
@@ -238,7 +238,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               />
             </figure>
           </section>
-        ) : item.photo && (
+        ) : !detail.stills && item.photo && (
           <section className="px-[clamp(1.25rem,6vw,6rem)]">
             <figure data-reveal="image" className="relative aspect-[4/3] overflow-hidden sm:aspect-[21/9]">
               <ParallaxLayer>
