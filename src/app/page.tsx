@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import Gateway from "@/components/Gateway";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import OurStory from "@/components/OurStory";
+import FeaturedProjects from "@/components/FeaturedProjects";
 import Projects from "@/components/Projects";
 import Services from "@/components/Services";
 import WhyMontenegro from "@/components/WhyMontenegro";
@@ -30,7 +30,7 @@ export default async function Home() {
       <main>
         <Header />
         <Hero hero={home.hero} />
-        <OurStory story={home.story} />
+        <FeaturedProjects projects={projects.items} />
         <Services services={services} />
         <Gateway gateway={home.gateway} />
         <WhyMontenegro />
