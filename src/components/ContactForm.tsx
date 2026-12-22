@@ -121,7 +121,9 @@ export default function ContactForm() {
       </label>
 
       <label className="block">
-        <span className={label}>Name</span>
+        <span className={label}>
+          Name <span aria-hidden="true" className="text-red-700">*</span>
+        </span>
         <input {...fieldProps("name")} required maxLength={120} autoComplete="name" placeholder="Your full name" />
         {error("name")}
       </label>
@@ -131,7 +133,9 @@ export default function ContactForm() {
         {error("email")}
       </label>
       <label className="block">
-        <span className={label}>Phone</span>
+        <span className={label}>
+          Phone <span aria-hidden="true" className="text-red-700">*</span>
+        </span>
         <input {...fieldProps("phone")} type="tel" required maxLength={40} autoComplete="tel" placeholder="Your phone number" />
         {error("phone")}
       </label>
