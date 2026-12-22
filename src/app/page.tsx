@@ -32,8 +32,8 @@ export default async function Home() {
         <Hero hero={home.hero} />
         <FeaturedProjects projects={projects.items} />
         <WhyMontenegro />
-        <Gateway gateway={home.gateway} />
         <Services services={services} />
+        <Gateway gateway={home.gateway} />
         <Projects projects={projects} />
         <ContactCta brochure />
         <Faqs faqs={home.faqs} />
