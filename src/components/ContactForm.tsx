@@ -127,12 +127,12 @@ export default function ContactForm() {
       </label>
       <label className="block">
         <span className={label}>Email</span>
-        <input {...fieldProps("email")} type="email" required maxLength={200} autoComplete="email" placeholder="you@example.com" />
+        <input {...fieldProps("email")} type="email" maxLength={200} autoComplete="email" placeholder="Optional" />
         {error("email")}
       </label>
       <label className="block">
         <span className={label}>Phone</span>
-        <input {...fieldProps("phone")} type="tel" maxLength={40} autoComplete="tel" placeholder="Optional" />
+        <input {...fieldProps("phone")} type="tel" required maxLength={40} autoComplete="tel" placeholder="Your phone number" />
         {error("phone")}
       </label>
       <label className="block">
@@ -147,7 +147,7 @@ export default function ContactForm() {
       </label>
       <label className="block sm:col-span-2">
         <span className={label}>Message</span>
-        <textarea {...fieldProps("message")} required rows={4} maxLength={4000} placeholder="How can we help?" className={`${fieldProps("message").className} resize-none`} />
+        <textarea {...fieldProps("message")} rows={4} maxLength={4000} placeholder="How can we help?" className={`${fieldProps("message").className} resize-none`} />
         {error("message")}
       </label>
       <div className="flex flex-wrap items-center gap-6 sm:col-span-2">
@@ -166,7 +166,7 @@ export default function ContactForm() {
           aria-live="polite"
           className={`text-sm ${state.status === "error" ? "text-red-700" : state.status === "success" ? "text-ink" : "text-ink/60"}`}
         >
-          {state.message || "Name, email and message are required."}
+          {state.message || "Submit your enquiry to connect with our team."}
         </p>
       </div>
     </form>

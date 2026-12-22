@@ -6,6 +6,8 @@ import type { Project } from "@/sanity/content";
 
 // Home page, second section: the two Montenegro projects side by side (Dec 2026, replaced "Our story").
 const featured = ["life-bay", "ocean-crest"];
+// Shown in bold here; the Sanity status ("Ongoing") still drives the project filters and menus.
+const statusLabel: Record<string, string> = { Ongoing: "Under Construction" };
 
 export default function FeaturedProjects({ projects }: { projects: Project[] }) {
   const items = featured.map((slug) => projects.find((item) => item.slug === slug)).filter((item): item is Project => !!item);
@@ -39,8 +41,11 @@ export default function FeaturedProjects({ projects }: { projects: Project[] }) 
                     />
                   )}
                 </div>
-                <p data-reveal className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-ink/60">
-                  {item.status} · {item.category} · {item.location}
+                <p data-reveal className="mt-6 font-mono text-sm font-bold uppercase tracking-[0.14em] sm:text-base">
+                  {statusLabel[item.status] ?? item.status}
+                </p>
+                <p data-reveal className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-ink/60">
+                  {item.category} · {item.location}
                 </p>
                 <div data-reveal className="mt-3 flex items-baseline justify-between gap-6">
                   <h3 className="text-[clamp(1.75rem,3vw,2.5rem)] font-light leading-tight tracking-[-0.02em]">{item.name}</h3>

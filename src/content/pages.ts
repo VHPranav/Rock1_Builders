@@ -296,7 +296,7 @@ export const montenegroPage = {
 
 export const galleryPage = {
   eyebrow: "Gallery",
-  title: "List Of Completed Projects",
+  title: "Glimpse of Our Apartments, Villas & Residences",
   intro: "Renders of our developments on Montenegro's Bar Riviera, and photographs of the residences, resorts and offices we have built in Kerala.",
   // Montenegro renders first; the Kerala groups are the client's photo sets (src/content/gallery.json,
   // built by scripts/build-gallery.py from design/originals/gallery).

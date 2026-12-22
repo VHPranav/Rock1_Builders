@@ -56,12 +56,16 @@ export const projectDetails: Record<string, ProjectDetail> = {
         { src: "/images/projects/life-bay/floor-plans/05.webp", caption: "Third floor" },
       ],
     },
-    // 8 s Google Flow film made from the real render (design/flow/life-bay-start-frame.jpg), muted.
-    bandVideo: {
-      src: "/videos/life-bay.mp4",
-      poster: "/images/projects/life-bay/film-poster.webp",
-      label: "Life Bay apartment building in Dobra Voda, late-afternoon light",
-    },
+    // Dec 2026: the client's construction progress film replaces the muted render loop (empty stills = no image band).
+    stills: [],
+    videos: [
+      {
+        title: "Building a Dream on Montenegro's Coast | Life Bay Construction Progress 2026",
+        youtubeId: "nvKQNaTeGBU",
+        duration: "8:34",
+        uploadDate: "2026-11-26T04:48:01-08:00",
+      },
+    ],
     // Pages from the Life Bay brochure, as shown on the old project page.
     brochure: [
       { src: "/images/projects/life-bay/brochure-0007.webp", caption: "Your home, your blueprint" },

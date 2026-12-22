@@ -45,9 +45,9 @@ export async function sendEnquiry(_previous: ContactState, formData: FormData): 
 
   const errors: ContactState["errors"] = {};
   if (!fields.name) errors.name = "Please enter your name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) errors.email = "Please enter a valid email address.";
-  if (fields.phone && !/^[+()\d\s.-]{6,}$/.test(fields.phone)) errors.phone = "Please enter a valid phone number.";
-  if (!fields.message) errors.message = "Please enter a message.";
+  // Only name and phone are required (Dec 2026); email is checked when given.
+  if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) errors.email = "Please enter a valid email address.";
+  if (!/^[+()\d\s.-]{6,}$/.test(fields.phone)) errors.phone = "Please enter a valid phone number.";
   if (!interests.includes(fields.interest)) fields.interest = "Something else";
   for (const key of Object.keys(limits) as ContactField[]) {
     if (fields[key].length > limits[key]) errors[key] = "This is too long.";
@@ -69,22 +69,27 @@ export async function sendEnquiry(_previous: ContactState, formData: FormData): 
 
   const rows: [string, string][] = [
     ["Name", fields.name],
-    ["Email", fields.email],
-    ["Phone", fields.phone || "Not given"],
+    ["Email", fields.email || "Not given"],
+    ["Phone", fields.phone],
     ["Interested in", fields.interest],
   ];
-  const text = [...rows.map(([label, value]) => `${label}: ${value}`), "", fields.message].join("\n");
+  const message = fields.message || "(No message)";
+  const text = [...rows.map(([label, value]) => `${label}: ${value}`), "", message].join("\n");
   const html = `
     <table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">
       ${rows.map(([label, value]) => `<tr><td style="padding:4px 16px 4px 0;color:#666">${label}</td><td style="padding:4px 0">${escapeHtml(value)}</td></tr>`).join("")}
     </table>
-    <p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap;margin-top:16px">${escapeHtml(fields.message)}</p>
-    <p style="font-family:Arial,sans-serif;font-size:12px;color:#999;margin-top:24px">Sent from the contact form on rock1builders.com. Reply to this email to answer ${escapeHtml(fields.name)} directly.</p>`;
+    <p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap;margin-top:16px">${escapeHtml(message)}</p>
+    <p style="font-family:Arial,sans-serif;font-size:12px;color:#999;margin-top:24px">Sent from the contact form on rock1builders.com. ${
+      fields.email
+        ? `Reply to this email to answer ${escapeHtml(fields.name)} directly.`
+        : `No email given: call ${escapeHtml(fields.name)} on ${escapeHtml(fields.phone)}.`
+    }</p>`;
 
   const { error } = await new Resend(apiKey).emails.send({
     from: process.env.CONTACT_FROM_EMAIL || "Rock1 Builders website <onboarding@resend.dev>",
     to: (process.env.CONTACT_TO_EMAIL || footer.email).split(",").map((address) => address.trim()),
-    replyTo: fields.email,
+    replyTo: fields.email || undefined,
     subject: `Website enquiry: ${fields.interest} – ${fields.name}`,
     text,
     html,
