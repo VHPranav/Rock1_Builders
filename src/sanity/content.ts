@@ -188,7 +188,8 @@ export async function getGallery(): Promise<GalleryGroup[]> {
   return (
     (await fetchContent<GalleryGroup[]>(`*[_type == "galleryGroup"] | order(order asc){
       "id": coalesce(id.current, _id), label, place, description,
-      "images": coalesce(images[]${photo}, [])
+      "images": coalesce(images[]${photo}, []),
+      "video": video{"id": youtubeId, title, duration, uploadDate}
     }`)) ?? []
   ).map((group) => ({ ...group, images: group.images.filter((image): image is GalleryImage => !!image.src) }));
 }

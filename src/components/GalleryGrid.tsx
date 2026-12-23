@@ -21,6 +21,8 @@ type GalleryGridProps = {
   className?: string;
   // "below" keeps captions visible under each image (documents, brochure pages).
   captions?: "hover" | "below";
+  // Optional first tile that is not a photo (the gallery's construction film).
+  lead?: React.ReactNode;
 };
 
 // Masonry gallery; each image opens a full-screen viewer (arrows / Esc / click outside to close).
@@ -28,6 +30,7 @@ export default function GalleryGrid({
   images,
   className = "columns-1 gap-2 px-[clamp(1.25rem,6vw,6rem)] pb-32 pt-16 sm:columns-2 lg:columns-3",
   captions = "hover",
+  lead,
 }: GalleryGridProps) {
   const [open, setOpen] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -58,6 +61,7 @@ export default function GalleryGrid({
   return (
     <>
       <ul className={className}>
+        {lead && <li className="mb-2 break-inside-avoid">{lead}</li>}
         {images.map((image, i) => (
           <li key={image.src} className="mb-2 break-inside-avoid">
             <button

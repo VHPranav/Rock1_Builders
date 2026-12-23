@@ -8,7 +8,15 @@
 import type { GalleryImage } from "@/components/GalleryGrid";
 import clientGallery from "@/content/gallery.json";
 
-export type GalleryGroup = { id: string; label: string; place: string; description?: string; images: GalleryImage[] };
+export type GalleryGroup = {
+  id: string;
+  label: string;
+  place: string;
+  description?: string;
+  images: GalleryImage[];
+  // YouTube film shown as the first tile (Work in Progress).
+  video?: { id: string; title: string; duration?: string; uploadDate?: string };
+};
 
 export const about = {
   eyebrow: "About Us",

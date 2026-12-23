@@ -2,7 +2,12 @@
 
 import { useRef, useState } from "react";
 import GalleryGrid from "@/components/GalleryGrid";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
 import type { GalleryGroup } from "@/content/pages";
+
+// "26 Nov 2026" for the film tile's date label.
+const filmDate = (iso?: string) =>
+  iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : undefined;
 
 // Gallery page: project tabs over the masonry grid. "All" shows every group in order.
 export default function GalleryBrowser({ groups }: { groups: GalleryGroup[] }) {
@@ -17,9 +22,9 @@ export default function GalleryBrowser({ groups }: { groups: GalleryGroup[] }) {
       if (window.scrollY > top) window.scrollTo({ top, behavior: "instant" });
     });
   };
-  const total = groups.reduce((n, group) => n + group.images.length, 0);
+  const total = groups.reduce((n, group) => n + group.images.length + (group.video ? 1 : 0), 0);
   const shown = active === "all" ? groups : groups.filter((group) => group.id === active);
-  const tabs = [{ id: "all", label: "All", count: total }, ...groups.map((g) => ({ id: g.id, label: g.label, count: g.images.length }))];
+  const tabs = [{ id: "all", label: "All", count: total }, ...groups.map((g) => ({ id: g.id, label: g.label, count: g.images.length + (g.video ? 1 : 0) }))];
 
   return (
     <>
@@ -55,7 +60,7 @@ export default function GalleryBrowser({ groups }: { groups: GalleryGroup[] }) {
                 {group.label}
               </h2>
               <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink/50 sm:text-xs">
-                {group.place} · {group.images.length}
+                {group.place} · {group.images.length + (group.video ? 1 : 0)}
               </p>
             </div>
             {group.description && (
@@ -67,6 +72,15 @@ export default function GalleryBrowser({ groups }: { groups: GalleryGroup[] }) {
             <GalleryGrid
               key={`${active}-${group.id}`}
               images={group.images}
+              lead={
+                group.video && (
+                  <YouTubeEmbed
+                    id={group.video.id}
+                    title={group.video.title}
+                    label={[filmDate(group.video.uploadDate), group.video.duration].filter(Boolean).join(" · ")}
+                  />
+                )
+              }
               className="mt-6 columns-1 gap-2 px-[clamp(1.25rem,6vw,6rem)] sm:columns-2 lg:columns-3"
             />
           </section>
